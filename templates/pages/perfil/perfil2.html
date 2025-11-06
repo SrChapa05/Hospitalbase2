@@ -1,0 +1,26 @@
+{% extends "components/Layout/base_pages.html" %}
+{% load static %}
+
+{% block head_title %}
+Mi Perfil
+{% endblock head_title %}
+
+{% block content_pages %}
+<h1 class="max-w-2xl font-bold tracking-tight text-gray-900 text-2xl mb-4">👤 Mi Perfil</h1>
+
+<div class="bg-white rounded-lg shadow p-6 space-y-4">
+    <div class="flex items-center space-x-4">
+        <img src="{{ profile.image.url }}" alt="Foto de perfil" class="w-24 h-24 rounded-full object-cover">
+        <div>
+            <p class="text-lg font-semibold text-gray-800">{{ user.first_name }} {{ user.last_name }}</p>
+            <p class="text-sm text-gray-600">{{ user.email }}</p>
+            <p class="text-sm text-gray-600">Rol: {{ profile.position_FK.permission_code }}</p>
+        </div>
+    </div>
+
+    <a href="{% url 'perfil_editar' %}"
+        class="inline-block mt-4 px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">
+        Editar perfil
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "components/Layout/base_pages.html" %}
+
+{% block content_pages %}
+<span id="hijos_semana" hidden>{{ estadisticas.hijos_nacidos_semana|default:0 }}</span>
+<span id="hijos_mes" hidden>{{ estadisticas.hijos_nacidos_mes|default:0 }}</span>
+<span id="hijos_ano" hidden>{{ estadisticas.hijos_nacidos_ano|default:0 }}</span>
+
+<span id="madres_semana" hidden>{{ estadisticas.madres_atendidas_semana|default:0 }}</span>
+<span id="madres_mes" hidden>{{ estadisticas.madres_atendidas_mes|default:0 }}</span>
+<span id="madres_ano" hidden>{{ estadisticas.madres_atendidas_ano|default:0 }}</span>
+
+
+<h2 class="text-zinc-400 text-center pb-3 text-2xl">📊 Estadísticas Hospitalarias</h2>
+<div class="w-full h-[500px]" id="grafico_estadisticas"></div>
+{% block javascript %}
+  <script defer src="https://cdn.jsdelivr.net/npm/echarts@6.0.0/dist/echarts.min.js"></script>
+  <script defer src="{% static 'js/grafico_estadisticas.js' %}"></script>
+{% endblock %}
+
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'components/Layout/base_extendido.html' %}
+{% block content_main %}
+
+<h2 class="text-2xl font-bold text-blue-900 mb-6">Historial de acciones</h2>
+<a href="{% url 'exportar_trazabilidad' %}" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+  📥 Descargar Excel
+</a>
+
+{% if logs %}
+  {% for log in logs %}
+    <div class="border-b py-2">
+      <p class="text-sm text-gray-700">
+        🕒 {{ log.fecha|date:"d/m/Y H:i" }} — <strong>{{ log.usuario }}</strong> realizó <em>{{ log.accion }}</em> sobre <strong>{{ log.modelo_afectado }}</strong> (ID: {{ log.objeto_id }})
+      </p>
+      {% if log.detalles %}
+        <p class="text-xs text-gray-500 italic">{{ log.detalles }}</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+{% else %}
+  <p class="text-gray-500 italic">No hay registros aún.</p>
+{% endif %}
+
+{% endblock %}

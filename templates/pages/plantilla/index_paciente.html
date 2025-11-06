@@ -1,0 +1,26 @@
+{% extends 'components/Layout/base_extendido.html' %}
+{% load static %}   
+{% load humanize %}
+
+{% block content_main %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Noticias del Hospital</h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-white rounded shadow p-4">
+      <h3 class="text-lg font-semibold">Campaña contra el cáncer de mama</h3>
+      <p class="mt-2 text-gray-700">Mamografías gratuitas durante octubre para mujeres mayores de 40 años.</p>
+    </div>
+
+    <div class="bg-white rounded shadow p-4">
+      <h3 class="text-lg font-semibold">Vacunación contra la influenza</h3>
+      <p class="mt-2 text-gray-700">Disponible de lunes a viernes, de 9:00 a 17:00 hrs.</p>
+    </div>
+
+    <div class="bg-white rounded shadow p-4">
+      <h3 class="text-lg font-semibold">Nuevo horario de atención</h3>
+      <p class="mt-2 text-gray-700">Desde noviembre, el hospital abrirá los sábados hasta las 14:00 hrs.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
